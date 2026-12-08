@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOVRA — Sovereign Prediction Protocol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/sovra.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 9L12 22L4 9L12 2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M4 9H20M12 2L8.5 9L12 22L15.5 9L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">SOVRA</div>
+          <div class="brand-sub" data-i18n="tagline">Sovereign Prediction Protocol</div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search markets, crypto, macro, AI..." />
+      </div>
+
+      <div class="currency-toggle" role="group" aria-label="Settlement Currency">
+        <button id="btnModeSov" class="active-sov" type="button">✦ <span data-i18n="modeSov">SOV Points</span></button>
+        <button id="btnModeUsdt" type="button">₮ <span data-i18n="modeUsdt">USDT</span></button>
+      </div>
+
+      <div class="nav-actions">
+        <span id="liveStatusPill" class="live-pill connecting" title="Real-time odds stream">
+          <span class="live-dot"></span><span id="liveStatusText">LIVE</span>
+        </span>
+        <button id="btnBalancePill" class="balance-pill" type="button" title="Open Wallet & USDT Hub">
+          <span id="balDot" class="dot-sov"></span>
+          <span id="balAmount">10,000 SOV</span>
+        </button>
+        <button id="btnPortfolio" class="btn btn-ghost" type="button" data-i18n="portfolio">Portfolio</button>
+        <button id="btnLeaderboard" class="btn btn-ghost" type="button" data-i18n="leaderboard">Rankings</button>
+        <button id="btnOracle" class="btn btn-ghost" type="button" data-i18n="oracle">Oracle</button>
+        <button id="btnLang" class="btn btn-ghost" type="button">EN</button>
+        <button id="btnWallet" class="btn btn-gold" type="button" data-i18n="walletBtn">Wallet</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-intro">
+        <div>
+          <div class="hero-badge">✦ <span data-i18n="heroBadge">SOVEREIGN PREDICTION MARKET</span></div>
+          <h1 class="hero-title" style="margin-top:14px;" data-i18n="heroTitle">Where Conviction Meets Truth.</h1>
+          <p class="hero-sub" style="margin-top:10px;" data-i18n="heroSub">
+            Trade binary outcome shares powered by LMSR automated liquidity. Practice freely with SOV Play Points or settle in multi-chain USDT.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="statOpen">Active Markets</div>
+            <div class="stat-val" id="statOpen">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="statSovVol">SOV Volume</div>
+            <div class="stat-val" id="statSovVol">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="statUsdtVol">USDT Volume</div>
+            <div class="stat-val text-usdt" id="statUsdtVol">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" data-i18n="statTraders">Sovereigns</div>
+            <div class="stat-val" id="statTraders">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="featuredCard" class="hero-featured"></div>
+    </section>
+
+    <section class="filter-bar">
+      <div class="cat-pills" id="categoryPills"></div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <select id="sortSelect" class="sort-select">
+          <option value="volume" data-i18n="sortVolume">Top Volume</option>
+          <option value="traders" data-i18n="sortTraders">Most Active</option>
+          <option value="ending" data-i18n="sortEnding">Ending Soon</option>
+          <option value="newest" data-i18n="sortNewest">Newest</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="marketGrid" class="market-grid"></section>
+  </main>
+
+  <footer class="footer">
+    <div><strong>SOVRA</strong> — Sovereign Prediction Protocol · LMSR Automated Market Maker · Dual SOV Points &amp; Multi-Chain USDT Adapter</div>
+    <div data-i18n="complianceNote">SOVRA defaults to SOV Play Points &amp; Testnet USDT. Real-money settlement requires operator compliance with local regulations.</div>
+  </footer>
+
+  <!-- Market Detail & Trade Modal -->
+  <div id="marketModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="marketModalBody"></div>
+  </div>
+
+  <!-- Wallet & USDT Hub Modal -->
+  <div id="walletModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-md" id="walletModalBody"></div>
+  </div>
+
+  <!-- Portfolio Modal -->
+  <div id="portfolioModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="portfolioModalBody"></div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div id="leaderboardModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-md" id="leaderboardModalBody"></div>
+  </div>
+
+  <!-- Oracle / Admin Console Modal -->
+  <div id="oracleModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="oracleModalBody"></div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

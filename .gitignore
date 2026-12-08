@@ -1,0 +1,22 @@
+# Runtime SQLite database & WAL files
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies & logs
+node_modules/
+npm-debug.log*
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
